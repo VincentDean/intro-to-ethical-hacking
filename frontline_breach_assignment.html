@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Topical Writing: The Frontline Education Breach</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#0d1b2a; --ink:#1c2e40; --steel:#2e4d6e; --slate:#4a6fa5; --sky:#7eb8d4;
+    --frost:#d0e8f2; --paper:#f4f7fa; --white:#ffffff; --accent:#e84855;
+    --mono:'IBM Plex Mono', monospace; --sans:'IBM Plex Sans', sans-serif;
+    --border:#c4d8ec; color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    --paper:#080e17; --white:#111d29; --ink:#c8dfe8; --frost:#1e3048; --steel:#7ab8d4;
+    --border:#1e3048; color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:var(--sans); background:var(--paper); color:var(--ink); min-height:100vh; line-height:1.6; transition:background .3s, color .3s; }
+  body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:linear-gradient(rgba(74,158,202,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(74,158,202,0.04) 1px, transparent 1px);
+    background-size:40px 40px; }
+  header { background:var(--navy); color:#d0e8f2; position:sticky; top:0; z-index:100; border-bottom:3px solid var(--accent); box-shadow:0 4px 20px rgba(0,0,0,.3); }
+  .header-inner { max-width:1100px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  .header-week { font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--sky); border:1px solid #2e4d6e; padding:4px 10px; border-radius:3px; white-space:nowrap; }
+  .header-title { font-size:18px; font-weight:700; flex:1; }
+  .header-link { font-family:var(--mono); font-size:12px; color:var(--sky); text-decoration:none; }
+  .header-link:hover { color:#fff; }
+  .theme-toggle { background:none; border:1px solid #2e4d6e; color:var(--sky); border-radius:3px; padding:4px 10px; cursor:pointer; font-size:14px; }
+  .layout { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:40px 32px 80px; display:grid; grid-template-columns:220px 1fr; gap:40px; }
+  nav.toc { position:sticky; top:90px; align-self:start; font-family:var(--mono); font-size:12px; }
+  nav.toc .toc-label { color:var(--accent); letter-spacing:.15em; text-transform:uppercase; font-weight:600; margin-bottom:10px; }
+  nav.toc a { display:block; color:var(--ink); opacity:.75; text-decoration:none; padding:5px 0 5px 10px; border-left:2px solid var(--border); }
+  nav.toc a:hover { opacity:1; border-left-color:var(--accent); }
+  main { min-width:0; }
+  .hero { margin-bottom:32px; }
+  .hero-eyebrow { font-family:var(--mono); font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+  .hero h1 { font-size:34px; line-height:1.2; margin-bottom:10px; }
+  .hero p { font-size:16px; opacity:.85; max-width:680px; }
+  main h2 { font-size:22px; margin:44px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--border); scroll-margin-top:90px; }
+  main h3 { font-family:var(--mono); font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--steel); margin:26px 0 10px; }
+  main p { margin:0 0 14px; }
+  main ul, main ol { margin:0 0 16px 22px; }
+  main li { margin-bottom:6px; }
+  main a { color:var(--accent); }
+  code { font-family:var(--mono); font-size:.88em; background:var(--frost); padding:1px 6px; border-radius:3px; }
+  table { width:100%; border-collapse:collapse; margin:0 0 20px; background:var(--white); border:1px solid var(--border); font-size:14px; }
+  th { text-align:left; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; background:var(--navy); color:#d0e8f2; padding:10px 12px; }
+  td { padding:9px 12px; border-top:1px solid var(--border); vertical-align:top; }
+  footer { position:relative; z-index:1; text-align:center; font-family:var(--mono); font-size:11px; opacity:.6; padding:24px; border-top:1px solid var(--border); }
+  @media (max-width:860px) { .layout { grid-template-columns:1fr; } nav.toc { position:static; } }
+  @media print { header, nav.toc, footer { display:none; } .layout { display:block; padding:0; } body::before { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <span class="header-week">Wrap-Up · Writing</span>
+    <span class="header-title">Topical Writing: The Frontline Education Breach</span>
+    <a class="header-link" href="index.html">&larr; Course Home</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">&#9728;</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="toc"><div class="toc-label">On This Page</div>
+    <a href="#background">Background</a>
+    <a href="#question">The Question</a>
+    <a href="#requirements">Requirements</a>
+    <a href="#rubric">Rubric</a>
+    <a href="#sources">Sources</a>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="hero-eyebrow">Wrap-Up · Writing</div>
+      <h1>Topical Writing: The Frontline Education Breach</h1>
+      <p>A real 2026 breach that hit school districts across the country. What should the SOC team have done?</p>
+    </div>
+<p><strong>Format:</strong> Individual | 300-word written response | 20 points</p>
+<h2 id="background">Background</h2>
+<p>Frontline Education makes software that thousands of U.S. school districts use to run their business, including staff HR and payroll records and student health records. In August 2026, attackers broke into Frontline's systems through a weakness in a piece of third-party software Frontline relied on. Over two days, they stole personal information from two products: Frontline Central (staff records) and School Health Management (student health records). Depending on the person, the stolen data included names, Social Security numbers, Medicaid IDs, and home addresses.</p>
+<p>Frontline later told regulators in Indiana that more than 3 million school staff and students were affected. According to a public post from one Connecticut school district, Frontline knew about the breach by August 14. School districts did not start receiving breach notices until around October 1.</p>
+<p>Most of these school districts were never hacked themselves. Their data was stolen from a company they trusted to hold it. They still had to explain what happened to their own staff, students, and families.</p>
+<h2 id="question">The Question</h2>
+<p>If you were on Frontline's SOC team, what should your team have done from the moment the breach was discovered, and how quickly should schools, staff, and families have been told? Defend your answer.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>About 300 words (275 to 350 accepted)</li>
+<li>Take a clear position on how quickly people should have been told, and explain why</li>
+<li>Use at least two ideas from this unit, by name. Examples: SOC roles, monitoring and alerts, logs, evidence and documentation, responsible disclosure, writing for different audiences, confidentiality in the CIA triad, the system owner, third-party risk</li>
+<li>Refer to at least one specific fact from the Background or the sources below</li>
+<li>Write in your own words. If you quote or use a source, cite it in MLA format</li>
+</ul>
+<h2 id="rubric">Rubric</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Full Credit (5)</th>
+<th>Partial Credit (3)</th>
+<th>Minimal Credit (1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position</td>
+<td>Clear answer to both parts of the question, defended with reasons</td>
+<td>Answers the question, but the reasons are thin or one part is missing</td>
+<td>No clear position</td>
+</tr>
+<tr>
+<td>Use of Unit Ideas</td>
+<td>Two or more unit ideas named and applied correctly to the breach</td>
+<td>One unit idea applied, or ideas named but not applied</td>
+<td>No unit ideas used</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Uses specific facts from the breach to support the argument</td>
+<td>Mentions the breach in general terms only</td>
+<td>No connection to the actual breach</td>
+</tr>
+<tr>
+<td>Writing</td>
+<td>275 to 350 words, organized, few errors</td>
+<td>Slightly outside the word range or some errors</td>
+<td>Far outside the word range or hard to follow</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Total: 20 points</strong></p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>SecurityWeek, "Over 3 Million People Hit by Frontline Education Data Breach," November 9, 2026: securityweek.com/3-million-people-hit-by-frontline-education-data-breach</li>
+<li>BleepingComputer, "Frontline Education breach exposes school district employee data," October 2, 2026: bleepingcomputer.com/news/security/frontline-education-data-breach-impacts-school-district-employees</li>
+<li>GovTech, "Frontline Education Data Breach Impacts School Employees": govtech.com/education/k-12/frontline-education-data-breach-impacts-school-employees</li>
+<li>eSecurity Planet, "Frontline Education Data Breach Affects Over 1.3 Million People," November 4, 2026: esecurityplanet.com/news/news-frontline-education-data-breach-1-3-million</li>
+</ul>
+  </main>
+</div>
+<footer>Cybersecurity Fundamentals &nbsp;&middot;&nbsp; Air-gapped Kali Linux Lab &nbsp;&middot;&nbsp; All activities authorized</footer>
+<script>
+  const toggle = document.getElementById('themeToggle');
+  let stored = 'dark';
+  try { stored = localStorage.getItem('indexTheme') || 'dark'; } catch (e) {}
+  document.documentElement.setAttribute('data-theme', stored);
+  toggle.innerHTML = stored === 'dark' ? '&#9728;' : '&#9789;';
+  toggle.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('indexTheme', next); } catch (e) {}
+    toggle.innerHTML = next === 'dark' ? '&#9728;' : '&#9789;';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethical Hacking Review Primer</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#0d1b2a; --ink:#1c2e40; --steel:#2e4d6e; --slate:#4a6fa5; --sky:#7eb8d4;
+    --frost:#d0e8f2; --paper:#f4f7fa; --white:#ffffff; --accent:#e84855;
+    --mono:'IBM Plex Mono', monospace; --sans:'IBM Plex Sans', sans-serif;
+    --border:#c4d8ec; color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    --paper:#080e17; --white:#111d29; --ink:#c8dfe8; --frost:#1e3048; --steel:#7ab8d4;
+    --border:#1e3048; color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:var(--sans); background:var(--paper); color:var(--ink); min-height:100vh; line-height:1.6; transition:background .3s, color .3s; }
+  body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:linear-gradient(rgba(74,158,202,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(74,158,202,0.04) 1px, transparent 1px);
+    background-size:40px 40px; }
+  header { background:var(--navy); color:#d0e8f2; position:sticky; top:0; z-index:100; border-bottom:3px solid var(--accent); box-shadow:0 4px 20px rgba(0,0,0,.3); }
+  .header-inner { max-width:1100px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  .header-week { font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--sky); border:1px solid #2e4d6e; padding:4px 10px; border-radius:3px; white-space:nowrap; }
+  .header-title { font-size:18px; font-weight:700; flex:1; }
+  .header-link { font-family:var(--mono); font-size:12px; color:var(--sky); text-decoration:none; }
+  .header-link:hover { color:#fff; }
+  .theme-toggle { background:none; border:1px solid #2e4d6e; color:var(--sky); border-radius:3px; padding:4px 10px; cursor:pointer; font-size:14px; }
+  .layout { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:40px 32px 80px; display:grid; grid-template-columns:220px 1fr; gap:40px; }
+  nav.toc { position:sticky; top:90px; align-self:start; font-family:var(--mono); font-size:12px; }
+  nav.toc .toc-label { color:var(--accent); letter-spacing:.15em; text-transform:uppercase; font-weight:600; margin-bottom:10px; }
+  nav.toc a { display:block; color:var(--ink); opacity:.75; text-decoration:none; padding:5px 0 5px 10px; border-left:2px solid var(--border); }
+  nav.toc a:hover { opacity:1; border-left-color:var(--accent); }
+  main { min-width:0; }
+  .hero { margin-bottom:32px; }
+  .hero-eyebrow { font-family:var(--mono); font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+  .hero h1 { font-size:34px; line-height:1.2; margin-bottom:10px; }
+  .hero p { font-size:16px; opacity:.85; max-width:680px; }
+  main h2 { font-size:22px; margin:44px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--border); scroll-margin-top:90px; }
+  main h3 { font-family:var(--mono); font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--steel); margin:26px 0 10px; }
+  main p { margin:0 0 14px; }
+  main ul, main ol { margin:0 0 16px 22px; }
+  main li { margin-bottom:6px; }
+  main a { color:var(--accent); }
+  code { font-family:var(--mono); font-size:.88em; background:var(--frost); padding:1px 6px; border-radius:3px; }
+  table { width:100%; border-collapse:collapse; margin:0 0 20px; background:var(--white); border:1px solid var(--border); font-size:14px; }
+  th { text-align:left; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; background:var(--navy); color:#d0e8f2; padding:10px 12px; }
+  td { padding:9px 12px; border-top:1px solid var(--border); vertical-align:top; }
+  footer { position:relative; z-index:1; text-align:center; font-family:var(--mono); font-size:11px; opacity:.6; padding:24px; border-top:1px solid var(--border); }
+  @media (max-width:860px) { .layout { grid-template-columns:1fr; } nav.toc { position:static; } }
+  @media print { header, nav.toc, footer { display:none; } .layout { display:block; padding:0; } body::before { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <span class="header-week">Wrap-Up · Study Guide</span>
+    <span class="header-title">Ethical Hacking Review Primer</span>
+    <a class="header-link" href="index.html">&larr; Course Home</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">&#9728;</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="toc"><div class="toc-label">On This Page</div>
+    <a href="#ethics">Part 1: Ethics, Law, and Authorization</a>
+    <a href="#cli">Part 2: The Command Line (Week 1)</a>
+    <a href="#ssh">Part 3: SSH and Bandit (Week 2)</a>
+    <a href="#kali">Part 4: Kali Linux</a>
+    <a href="#natas">Part 5: Web Exploitation, Natas (Week 3)</a>
+    <a href="#network">Part 6: Network Discovery and Host Forensics (Week 4)</a>
+    <a href="#hydra">Part 7: Password Attacks With Hydra (Weeks 5 and 6)</a>
+    <a href="#capstone">Part 8: Capstone, Operation: Dashboard</a>
+    <a href="#reporting">Part 9: Reporting</a>
+    <a href="#big-picture">Part 10: The Big Picture</a>
+    <a href="#exit-ticket">Exit Ticket</a>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="hero-eyebrow">Wrap-Up · Study Guide</div>
+      <h1>Ethical Hacking Review Primer</h1>
+      <p>Every term, concept, command, and process from the unit, in the order you learned it.</p>
+    </div>
+<h2>How to Use This Primer</h2>
+<p>This primer covers every term, concept, command, and process from the Ethical Hacking unit. It follows the order you learned it: ethics, the command line, SSH, Kali, Natas, network discovery, Hydra, and Operation: Dashboard. Everything here can show up on the written test, in your essay, or in your presentation.</p>
+<p>Read all of it before the review days start. Mark anything you can't explain out loud to a teammate. That is the Feynman rule, and it applies to studying too. Finish with the exit ticket at the end.</p>
+<h2 id="ethics">Part 1: Ethics, Law, and Authorization</h2>
+<p>Everything else in this primer depends on this section. Without permission, every technique below is a crime.</p>
+<h3>Vocabulary</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ethical hacker</td>
+<td>A security professional who uses attack techniques with permission, to find weaknesses before criminals do.</td>
+</tr>
+<tr>
+<td>Authorization</td>
+<td>Written permission to test a system. It must come before any testing starts.</td>
+</tr>
+<tr>
+<td>System owner</td>
+<td>The person or organization that owns the system. Only the owner can authorize testing. In Operation: Dashboard, Downtown Donuts leadership was the owner, not jrogers.</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>The exact list of systems and actions you are allowed to test. Anything not listed is out of scope.</td>
+</tr>
+<tr>
+<td>Rules of engagement</td>
+<td>The written rules for an engagement: what is in scope, what is off limits, and how to behave.</td>
+</tr>
+<tr>
+<td>Out-of-scope finding</td>
+<td>Something you find outside your scope, like credentials for another machine. You stop, document it, and report it to the client. You do not use it.</td>
+</tr>
+<tr>
+<td>Computer Fraud and Abuse Act (CFAA)</td>
+<td>The U.S. federal law that makes unauthorized access to a computer a crime. "I thought it was okay" is not a defense.</td>
+</tr>
+<tr>
+<td>Responsible disclosure</td>
+<td>Reporting a weakness privately to the owner first so they can fix it, instead of making it public.</td>
+</tr>
+<tr>
+<td>Legal practice range</td>
+<td>A system built for people to practice attacks legally, like OverTheWire's Bandit and Natas games or our AuraLab network.</td>
+</tr>
+<tr>
+<td>Air-gapped network</td>
+<td>A network with no connection to the internet. AuraLab is air-gapped.</td>
+</tr>
+<tr>
+<td>Offense</td>
+<td>The side that tests and attacks systems to find weaknesses.</td>
+</tr>
+<tr>
+<td>Defense</td>
+<td>The side that protects systems and fixes weaknesses.</td>
+</tr>
+<tr>
+<td>Feynman rule</td>
+<td>Our class rule: a finding only counts if a teammate can explain why it worked in their own words, without reading off a screen.</td>
+</tr>
+</tbody>
+</table>
+<h3>Key Concepts</h3>
+<ul>
+<li><strong>Permission first, always.</strong> You may use these skills only on AuraLab and on OverTheWire ranges. Anywhere else, without written permission, it is a federal crime.</li>
+<li><strong>Permission comes from the owner.</strong> The person being tested doesn't have to know or agree. jrogers didn't know your team was coming. Leadership hired you, and that made it legal.</li>
+<li><strong>Stay inside scope even when you could go further.</strong> Finding a way into something does not give you permission to use it.</li>
+<li><strong>Understanding beats guessing.</strong> A password you guessed without understanding the flaw is not a passed level.</li>
+</ul>
+<h2 id="cli">Part 2: The Command Line (Week 1)</h2>
+<h3>Vocabulary</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Command Line Interface (CLI)</td>
+<td>A text-based way to control a computer by typing commands instead of clicking.</td>
+</tr>
+<tr>
+<td>GUI</td>
+<td>Graphical User Interface. The click-based way of using a computer with windows, icons, and menus.</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td>The window where you type commands.</td>
+</tr>
+<tr>
+<td>Shell</td>
+<td>The program that reads and runs your commands, such as Bash or Zsh.</td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td>The text before your cursor, like <code>kali@kali:~$</code>. It means the system is ready for a command.</td>
+</tr>
+<tr>
+<td>Command</td>
+<td>An instruction you give the computer, like <code>ls</code>.</td>
+</tr>
+<tr>
+<td>Argument</td>
+<td>What the command acts on, like a filename or folder path.</td>
+</tr>
+<tr>
+<td>Flag</td>
+<td>An option that changes how a command works, like <code>-l</code> or <code>-a</code>.</td>
+</tr>
+<tr>
+<td>Directory</td>
+<td>A folder.</td>
+</tr>
+<tr>
+<td>Root (<code>/</code>)</td>
+<td>The top of the whole file system. Every file lives somewhere under it.</td>
+</tr>
+<tr>
+<td>Home directory (<code>~</code>)</td>
+<td>Your own folder, such as <code>/home/kali</code>.</td>
+</tr>
+<tr>
+<td>Absolute path</td>
+<td>A path that starts from root, like <code>/home/kali/notes.txt</code>. It works from anywhere.</td>
+</tr>
+<tr>
+<td>Relative path</td>
+<td>A path that starts from where you are now, like <code>notes.txt</code> or <code>Documents/notes.txt</code>.</td>
+</tr>
+<tr>
+<td>Hidden file</td>
+<td>A file whose name starts with a dot, like <code>.secret</code>. It only shows with <code>ls -a</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3>Commands</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What It Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pwd</code></td>
+<td>Shows where you are (print working directory).</td>
+</tr>
+<tr>
+<td><code>ls</code></td>
+<td>Lists files and folders.</td>
+</tr>
+<tr>
+<td><code>ls -l</code></td>
+<td>Lists with details (permissions, owner, size, date).</td>
+</tr>
+<tr>
+<td><code>ls -la</code></td>
+<td>Lists everything, including hidden files, with details.</td>
+</tr>
+<tr>
+<td><code>cd folder</code></td>
+<td>Moves into a folder.</td>
+</tr>
+<tr>
+<td><code>cd ..</code></td>
+<td>Moves up one level to the parent folder.</td>
+</tr>
+<tr>
+<td><code>cd ~</code></td>
+<td>Goes to your home folder.</td>
+</tr>
+<tr>
+<td><code>mkdir name</code></td>
+<td>Creates a folder.</td>
+</tr>
+<tr>
+<td><code>touch file</code></td>
+<td>Creates an empty file.</td>
+</tr>
+<tr>
+<td><code>cat file</code></td>
+<td>Shows what is inside a file.</td>
+</tr>
+<tr>
+<td><code>echo "text" &gt; file</code></td>
+<td>Writes text to a file and <strong>overwrites</strong> what was there.</td>
+</tr>
+<tr>
+<td><code>echo "text" &gt;&gt; file</code></td>
+<td><strong>Adds</strong> text to the end of a file.</td>
+</tr>
+<tr>
+<td><code>cp source dest</code></td>
+<td>Copies a file.</td>
+</tr>
+<tr>
+<td><code>mv source dest</code></td>
+<td>Moves a file, or renames it.</td>
+</tr>
+<tr>
+<td><code>rm file</code></td>
+<td>Deletes a file. There is no recycle bin.</td>
+</tr>
+<tr>
+<td><code>rm -r folder</code></td>
+<td>Deletes a folder and everything inside it.</td>
+</tr>
+<tr>
+<td><code>clear</code></td>
+<td>Clears the screen.</td>
+</tr>
+<tr>
+<td><code>history</code></td>
+<td>Shows commands you have run.</td>
+</tr>
+<tr>
+<td><code>man command</code></td>
+<td>Opens the manual for a command.</td>
+</tr>
+<tr>
+<td><code>find</code></td>
+<td>Searches the file system for files by name or other details.</td>
+</tr>
+<tr>
+<td><code>whoami</code></td>
+<td>Shows which user you are logged in as.</td>
+</tr>
+<tr>
+<td>Up arrow</td>
+<td>Brings back your last command.</td>
+</tr>
+<tr>
+<td>Tab</td>
+<td>Auto-completes file and folder names.</td>
+</tr>
+</tbody>
+</table>
+<h3>Process: Reading a Command</h3>
+<p><code>ls -l /home/kali/Documents</code></p>
+<ol>
+<li><code>ls</code> is the command (what to do).</li>
+<li><code>-l</code> is the flag (how to do it).</li>
+<li><code>/home/kali/Documents</code> is the argument (what to do it to).</li>
+</ol>
+<p>Not every command needs a flag or an argument. <code>pwd</code> works alone.</p>
+<h2 id="ssh">Part 3: SSH and Bandit (Week 2)</h2>
+<h3>Vocabulary</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SSH (Secure Shell)</td>
+<td>A way to control another computer through a terminal over an encrypted connection.</td>
+</tr>
+<tr>
+<td>Remote access</td>
+<td>Controlling a computer that is somewhere else.</td>
+</tr>
+<tr>
+<td>Encryption</td>
+<td>Scrambling data so only someone with the secret key can read it. SSH encrypts everything: login, commands, and responses.</td>
+</tr>
+<tr>
+<td>Host</td>
+<td>Any computer you connect to.</td>
+</tr>
+<tr>
+<td>Hostname</td>
+<td>The name of a host, like <code>bandit.labs.overthewire.org</code>.</td>
+</tr>
+<tr>
+<td>Username</td>
+<td>The account you log in as on the remote machine.</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>A numbered door on a computer that a service listens on. The address gets you to the building; the port gets you to the right door.</td>
+</tr>
+<tr>
+<td>Port 22</td>
+<td>The default port for SSH.</td>
+</tr>
+<tr>
+<td>Host key / fingerprint</td>
+<td>A unique ID for a server. SSH asks you to trust it the first time you connect.</td>
+</tr>
+<tr>
+<td>SSH key</td>
+<td>A pair of files used to log in without a password. It is more secure than a password.</td>
+</tr>
+<tr>
+<td>OverTheWire Bandit</td>
+<td>A free, legal practice game for learning Linux and SSH. Each level hides the password for the next one.</td>
+</tr>
+</tbody>
+</table>
+<h3>Process: The SSH Command</h3>
+<p><code>ssh bandit0@bandit.labs.overthewire.org -p 2220</code></p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ssh</code></td>
+<td>The SSH program</td>
+</tr>
+<tr>
+<td><code>bandit0</code></td>
+<td>The username</td>
+</tr>
+<tr>
+<td><code>@</code></td>
+<td>Separates the username from the address</td>
+</tr>
+<tr>
+<td><code>bandit.labs.overthewire.org</code></td>
+<td>The host you are connecting to</td>
+</tr>
+<tr>
+<td><code>-p 2220</code></td>
+<td>Connect on port 2220 instead of the default 22</td>
+</tr>
+</tbody>
+</table>
+<h3>Process: How an SSH Connection Works</h3>
+<ol>
+<li>You ask your computer to connect to the remote computer.</li>
+<li>The two computers agree on a secret code for the session.</li>
+<li>You prove who you are, usually with a password.</li>
+<li>You get a command line on the remote computer. Everything stays encrypted the whole time.</li>
+</ol>
+<h3>Things to Know</h3>
+<ul>
+<li>The first time you connect to a new host, SSH asks whether you trust it. Type <code>yes</code>. This is normal, not an error.</li>
+<li>Nothing appears on screen when you type a password. No dots, no stars. This protects you from anyone looking over your shoulder.</li>
+<li>Type <code>exit</code> to disconnect.</li>
+<li>Bandit doesn't save your progress. Keep a password log.</li>
+</ul>
+<h2 id="kali">Part 4: Kali Linux</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kali Linux</td>
+<td>A Linux operating system built for security testing. It comes with tools like Nmap, Hydra, Wireshark, Burp Suite, and John the Ripper.</td>
+</tr>
+<tr>
+<td>Live USB / live mode</td>
+<td>Running Kali from a USB drive without installing it.</td>
+</tr>
+<tr>
+<td>No persistence</td>
+<td>A live USB forgets everything when it shuts down. Files you add, like <code>classroom_wordlist.txt</code>, must be copied again every session.</td>
+</tr>
+<tr>
+<td>Default login</td>
+<td>Username <code>kali</code>, password <code>kali</code>. Use it if a login box pops up during a lab.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="natas">Part 5: Web Exploitation, Natas (Week 3)</h2>
+<h3>Vocabulary</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTTP</td>
+<td>The language browsers and web servers use to talk. Your browser sends a request; the server sends a response.</td>
+</tr>
+<tr>
+<td>Request</td>
+<td>What your browser sends to a server when you load a page or submit a form.</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>What the server sends back.</td>
+</tr>
+<tr>
+<td>HTML source</td>
+<td>The raw code a server sends before the browser turns it into a page. Comments and hidden values live here.</td>
+</tr>
+<tr>
+<td>HTTP header</td>
+<td>A label sent with every request or response that carries extra information, like Referer or Content-Type.</td>
+</tr>
+<tr>
+<td>Referer header</td>
+<td>A header that tells the server which page you came from. You can change it.</td>
+</tr>
+<tr>
+<td>Cookie</td>
+<td>A small piece of data a server asks your browser to store and send back each time, often to track whether you are logged in. You can change it.</td>
+</tr>
+<tr>
+<td>HTTP Basic Authentication</td>
+<td>The login box your browser shows for each Natas level.</td>
+</tr>
+<tr>
+<td>robots.txt</td>
+<td>A public file that tells search engines which paths not to index. It doesn't stop a person from visiting those paths, so it can reveal hidden folders.</td>
+</tr>
+<tr>
+<td>Directory listing</td>
+<td>An automatic page showing every file in a folder. It appears when a folder has no index page and listing isn't turned off.</td>
+</tr>
+<tr>
+<td>Source disclosure</td>
+<td>When a file that should stay on the server, like a secret include file, can be read directly in a browser.</td>
+</tr>
+<tr>
+<td>Local File Inclusion (LFI)</td>
+<td>A flaw where your input controls which file the server reads and shows, letting you request files outside the website.</td>
+</tr>
+<tr>
+<td>Path traversal</td>
+<td>Using <code>../</code> or a full path to move outside the website's folder and reach other files on the server.</td>
+</tr>
+<tr>
+<td>Encoding</td>
+<td>Changing data into another format, like Base64, hex, or reversed text. Anyone who knows the method can undo it. It hides nothing.</td>
+</tr>
+<tr>
+<td>Encryption</td>
+<td>Scrambling data so it can only be read with a secret key.</td>
+</tr>
+<tr>
+<td>Base64</td>
+<td>A common encoding that turns data into letters, numbers, +, and /. It often ends in =.</td>
+</tr>
+<tr>
+<td>Hex</td>
+<td>An encoding that writes data using 0 to 9 and a to f.</td>
+</tr>
+<tr>
+<td>Command injection</td>
+<td>A flaw where your input is passed into a system command without being cleaned, so you can run your own commands on the server.</td>
+</tr>
+<tr>
+<td>Sanitize</td>
+<td>To clean user input so it can't be used to attack the system.</td>
+</tr>
+<tr>
+<td>Filter / blocklist</td>
+<td>Blocking specific characters, like <code>;</code> or <code>&amp;</code>, to stop an attack.</td>
+</tr>
+<tr>
+<td>Filter bypass</td>
+<td>Getting around a blocklist by finding input it doesn't block.</td>
+</tr>
+<tr>
+<td>Client-side vs. server-side</td>
+<td>Client-side happens in your browser, which you control. Server-side happens on the server. Security checks must happen server-side.</td>
+</tr>
+</tbody>
+</table>
+<h3>Browser Techniques</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>View page source</td>
+<td>Ctrl+U</td>
+</tr>
+<tr>
+<td>Open DevTools</td>
+<td>F12</td>
+</tr>
+<tr>
+<td>See the live page structure</td>
+<td>DevTools, Elements tab</td>
+</tr>
+<tr>
+<td>See every request and response, and edit and resend them</td>
+<td>DevTools, Network tab, right-click a request</td>
+</tr>
+<tr>
+<td>View and edit cookies</td>
+<td>DevTools, Application tab, Cookies</td>
+</tr>
+<tr>
+<td>Run JavaScript on the page</td>
+<td>DevTools, Console tab</td>
+</tr>
+<tr>
+<td>Check for hidden paths</td>
+<td>Visit <code>/robots.txt</code> directly</td>
+</tr>
+<tr>
+<td>Explore by hand</td>
+<td>Type paths straight into the address bar</td>
+</tr>
+</tbody>
+</table>
+<h3>Natas Levels 0 to 10: What Broke and How to Fix It</h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Vulnerability</th>
+<th>Skill You Used</th>
+<th>The Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Password left in the page source</td>
+<td>View Source</td>
+<td>Never put secrets in HTML</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Right-click blocked, but source still readable</td>
+<td>Ctrl+U or DevTools</td>
+<td>Blocking right-click is not security</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Exposed folder</td>
+<td>Directory listing</td>
+<td>Turn off directory listings</td>
+</tr>
+<tr>
+<td>3</td>
+<td>robots.txt reveals a hidden path</td>
+<td>Manual URL exploration</td>
+<td>Protect private paths with real access control</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Server trusts the Referer header</td>
+<td>Header tampering</td>
+<td>Never trust headers for access decisions</td>
+</tr>
+<tr>
+<td>5</td>
+<td>A cookie controls login state</td>
+<td>Cookie tampering</td>
+<td>Check login on the server, not in a cookie</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Secret include file readable in the browser</td>
+<td>Source disclosure</td>
+<td>Keep secret files outside the public web folder</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>?page=</code> parameter picks which file loads</td>
+<td>Local File Inclusion</td>
+<td>Only allow a fixed list of files</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Secret hidden behind reversible encoding</td>
+<td>Encoding vs. encryption</td>
+<td>Use real encryption or hashing</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Input passed straight into a shell command</td>
+<td>Command injection</td>
+<td>Sanitize input; don't build commands from user input</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Same flaw as 9, with a character filter</td>
+<td>Filter bypass</td>
+<td>Fix the root cause, not just block characters</td>
+</tr>
+</tbody>
+</table>
+<h3>Process: Logging Into Natas</h3>
+<ol>
+<li>Go to <code>http://natasN.natas.labs.overthewire.org</code>, replacing N with the level number.</li>
+<li>Log in with username <code>natasN</code> and the password from the level before. Level 0 uses <code>natas0</code> / <code>natas0</code>.</li>
+<li>Find the flaw and recover the password for the next level.</li>
+<li>Record it in your password log with a one-sentence explanation of why it worked.</li>
+</ol>
+<h3>Key Concepts</h3>
+<ul>
+<li><strong>Web exploitation at this level is mostly close reading.</strong> You needed a browser, not special software.</li>
+<li><strong>Never trust anything the user controls.</strong> Headers, cookies, URL parameters, and form input can all be changed.</li>
+<li><strong>Small, sloppy mistakes break real websites.</strong> Leftover comments, open folders, and unchecked input.</li>
+</ul>
+<h2 id="network">Part 6: Network Discovery and Host Forensics (Week 4)</h2>
+<h3>Vocabulary</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IP address</td>
+<td>A number that identifies a device on a network, like 192.168.1.42.</td>
+</tr>
+<tr>
+<td>Network range / subnet</td>
+<td>The block of IP addresses on the same local network.</td>
+</tr>
+<tr>
+<td>CIDR notation</td>
+<td>A short way to write a range. /24 means the first three numbers stay fixed, so 192.168.1.0/24 covers 192.168.1.1 to 192.168.1.254.</td>
+</tr>
+<tr>
+<td>SSID</td>
+<td>The name of a Wi-Fi network, like Auralab.</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>A network connection on your computer, like wlan0 for Wi-Fi.</td>
+</tr>
+<tr>
+<td>Host</td>
+<td>Any device on a network: computer, printer, phone, Raspberry Pi.</td>
+</tr>
+<tr>
+<td>Reconnaissance (recon)</td>
+<td>Gathering information about a target before acting. Always the first step.</td>
+</tr>
+<tr>
+<td>Nmap</td>
+<td>Network Mapper. A tool that finds devices on a network and what they are running.</td>
+</tr>
+<tr>
+<td>Ping sweep</td>
+<td>A scan that asks every address one question: are you there? It finds hosts but doesn't check ports.</td>
+</tr>
+<tr>
+<td>Port scan</td>
+<td>A scan that checks which ports on a host are open.</td>
+</tr>
+<tr>
+<td>Open port</td>
+<td>A port with a service actively listening for connections.</td>
+</tr>
+<tr>
+<td>Closed port</td>
+<td>A port that answers but has nothing listening.</td>
+</tr>
+<tr>
+<td>Filtered port</td>
+<td>A port where a firewall blocks the scan, so Nmap can't tell if it is open.</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>A program listening on a port, like SSH on port 22 or a web server on port 80.</td>
+</tr>
+<tr>
+<td>TTL (Time to Live)</td>
+<td>A counter in every packet. Its starting value hints at the operating system.</td>
+</tr>
+<tr>
+<td>MAC address</td>
+<td>A hardware address tied to a network card.</td>
+</tr>
+<tr>
+<td>OUI</td>
+<td>The first three bytes of a MAC address. It identifies who made the network card.</td>
+</tr>
+<tr>
+<td>Fingerprinting</td>
+<td>Combining clues to figure out what kind of device a host is.</td>
+</tr>
+<tr>
+<td>Snapshot</td>
+<td>One scan only shows who answered at that moment. It is not proof of everything on the network.</td>
+</tr>
+<tr>
+<td>Host count confidence</td>
+<td>How sure you are that your scan found every device.</td>
+</tr>
+</tbody>
+</table>
+<h3>Commands</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What It Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ip a</code></td>
+<td>Shows your IP address and interfaces.</td>
+</tr>
+<tr>
+<td><code>ip route</code></td>
+<td>Shows your network routes and gateway.</td>
+</tr>
+<tr>
+<td><code>ifconfig</code></td>
+<td>Older command that also shows your IP and interfaces.</td>
+</tr>
+<tr>
+<td><code>nmap -sn 192.168.1.0/24</code></td>
+<td>Ping sweep of the whole range. No port scan.</td>
+</tr>
+<tr>
+<td><code>nmap &lt;target-ip&gt;</code></td>
+<td>Default port scan of one host.</td>
+</tr>
+<tr>
+<td><code>nmap -p 22 &lt;target-ip&gt;</code></td>
+<td>Checks only port 22.</td>
+</tr>
+<tr>
+<td><code>nmap -sV &lt;target-ip&gt;</code></td>
+<td>Detects which software is running on each open port.</td>
+</tr>
+</tbody>
+</table>
+<h3>Fingerprint Clues</h3>
+<p>No single clue is proof. Combine them.</p>
+<table>
+<thead>
+<tr>
+<th>Clue</th>
+<th>What It Suggests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TTL 64</td>
+<td>Linux-family system</td>
+</tr>
+<tr>
+<td>TTL 128</td>
+<td>Windows</td>
+</tr>
+<tr>
+<td>TTL 255</td>
+<td>Network gear or embedded device</td>
+</tr>
+<tr>
+<td>MAC vendor (OUI)</td>
+<td>Who made the network card, such as Raspberry Pi Foundation</td>
+</tr>
+<tr>
+<td>Hostname</td>
+<td>Can be a direct giveaway, but not every device broadcasts one</td>
+</tr>
+<tr>
+<td>Port 22 alone</td>
+<td>A lean Linux machine</td>
+</tr>
+<tr>
+<td>Port 631</td>
+<td>A printer</td>
+</tr>
+<tr>
+<td>Ports 135, 139, and 445</td>
+<td>Windows</td>
+</tr>
+</tbody>
+</table>
+<h3>Process: Network Discovery</h3>
+<ol>
+<li><strong>Connect and find yourself.</strong> Join Auralab, run <code>ip a</code>, and write down your IP and range.</li>
+<li><strong>Ping sweep.</strong> Run <code>nmap -sn 192.168.1.0/24</code> and record every IP and MAC address.</li>
+<li><strong>Sort the noise.</strong> Cross off your own IP. Use fingerprint clues to separate other teams' Kali boxes from real unknowns. Every call needs a reason.</li>
+<li><strong>Find open ports.</strong> Run <code>nmap &lt;target-ip&gt;</code> on each unknown host and read the port pattern.</li>
+<li><strong>Re-sweep.</strong> Scan again a few minutes later. A host that drops out may be blocking ping, not gone.</li>
+<li><strong>Wrap up.</strong> Report your host count, your confidence, and the evidence behind it.</li>
+</ol>
+<h2 id="hydra">Part 7: Password Attacks With Hydra (Weeks 5 and 6)</h2>
+<h3>Vocabulary</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credentials</td>
+<td>A username and password together.</td>
+</tr>
+<tr>
+<td>Brute force attack</td>
+<td>Trying many passwords until one works. It relies on persistence and on people choosing weak passwords.</td>
+</tr>
+<tr>
+<td>Dictionary attack</td>
+<td>A brute force attack that tries passwords from a list instead of every possible combination.</td>
+</tr>
+<tr>
+<td>Wordlist</td>
+<td>A file of passwords to try, one per line. We used <code>classroom_wordlist.txt</code>. Kali also includes <code>rockyou.txt</code>.</td>
+</tr>
+<tr>
+<td>Hydra</td>
+<td>A tool that runs dictionary attacks against login services like SSH.</td>
+</tr>
+<tr>
+<td>Thread</td>
+<td>One connection attempt running at a time. More threads are faster but can overload the target.</td>
+</tr>
+<tr>
+<td>Verbose</td>
+<td>Showing every attempt on screen so you can see progress.</td>
+</tr>
+<tr>
+<td>Password rotation</td>
+<td>Changing a password on a schedule. jrogers' password rotated before every class.</td>
+</tr>
+<tr>
+<td>Session kill</td>
+<td>Forcing logged-in users off the system, often when a password rotates.</td>
+</tr>
+<tr>
+<td>Connection throttling</td>
+<td>Slowing down how fast login attempts are accepted.</td>
+</tr>
+<tr>
+<td>Account lockout</td>
+<td>Locking an account after too many failed logins.</td>
+</tr>
+<tr>
+<td>Weak password</td>
+<td>A common, short, or predictable password that appears on wordlists.</td>
+</tr>
+</tbody>
+</table>
+<h3>Process: The Hydra Command</h3>
+<p><code>hydra -l jrogers -P ~/classroom_wordlist.txt ssh://TARGET-IP -t 1 -W 3 -V</code></p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-l jrogers</code></td>
+<td>One username to attack (lowercase L)</td>
+</tr>
+<tr>
+<td><code>-P ~/classroom_wordlist.txt</code></td>
+<td>The wordlist of passwords (uppercase P)</td>
+</tr>
+<tr>
+<td><code>ssh://TARGET-IP</code></td>
+<td>The protocol (SSH) and the target's IP address</td>
+</tr>
+<tr>
+<td><code>-t 1</code></td>
+<td>One thread, so the target doesn't drop connections</td>
+</tr>
+<tr>
+<td><code>-W 3</code></td>
+<td>Wait 3 seconds between retries</td>
+</tr>
+<tr>
+<td><code>-V</code></td>
+<td>Verbose: show every attempt</td>
+</tr>
+</tbody>
+</table>
+<p>Lowercase <code>-p</code> means one password; uppercase <code>-P</code> means a list. Mixing them up breaks the command.</p>
+<h3>Process: Running the Attack</h3>
+<ol>
+<li>Copy <code>classroom_wordlist.txt</code> into your home folder. A live USB doesn't keep it between sessions.</li>
+<li>Confirm SSH is open with <code>nmap -p 22 TARGET-IP</code>. Look for <code>22/tcp open ssh</code>.</li>
+<li>Run Hydra.</li>
+<li>Record the exact password Hydra prints.</li>
+<li>Log in with <code>ssh jrogers@TARGET-IP</code>.</li>
+</ol>
+<h3>What the Messages Mean</h3>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hydra prints a help menu</td>
+<td>Syntax error. Check <code>-p</code> vs. <code>-P</code> and the target IP.</td>
+</tr>
+<tr>
+<td>Wordlist not found</td>
+<td>Copy the wordlist into your home folder again.</td>
+</tr>
+<tr>
+<td>1 target was disabled</td>
+<td>Hydra is hitting the target too fast. Use <code>-t 1 -W 3</code>.</td>
+</tr>
+<tr>
+<td>Counting slowly</td>
+<td>Normal. The password was placed deep in the list, and one thread at 3-second waits is slow on purpose.</td>
+</tr>
+<tr>
+<td>Permission denied</td>
+<td>Wrong password, or a typing mistake. Nothing shows while you type.</td>
+</tr>
+<tr>
+<td>"Authenticity of host can't be established"</td>
+<td>Normal on first connection. Type <code>yes</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3>Key Concepts</h3>
+<ul>
+<li><strong>Why it took so long:</strong> one thread, a 3-second wait, and a password deep in the list.</li>
+<li><strong>Why rotation mattered:</strong> each day was a fresh attack. Yesterday's password didn't work today.</li>
+<li><strong>Defenses that stop it:</strong> strong passwords not found on any list, account lockout, connection throttling, and SSH keys instead of passwords.</li>
+</ul>
+<h2 id="capstone">Part 8: Capstone, Operation: Dashboard</h2>
+<h3>The Scenario</h3>
+<p>Downtown Donuts leadership suspected jrogers, the back-office manager, wasn't following security policy. Before approving his sales dashboard for all six locations, they hired your team to find out. Leadership was your client. jrogers didn't know you were coming.</p>
+<h3>Vocabulary</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engagement</td>
+<td>A security test done for a client.</td>
+</tr>
+<tr>
+<td>Client</td>
+<td>The organization that hired you. In this case, Downtown Donuts leadership.</td>
+</tr>
+<tr>
+<td>Target</td>
+<td>The system being tested. In this case, the jrogers machine and his dashboard.</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td>A web page that shows business data, like sales by location.</td>
+</tr>
+<tr>
+<td>Flask</td>
+<td>A Python tool for building web apps. The dashboard ran on Flask.</td>
+</tr>
+<tr>
+<td>Post-access recon</td>
+<td>Exploring a machine after you get in, to find what matters.</td>
+</tr>
+<tr>
+<td><code>ss</code></td>
+<td>A command that shows which ports a machine is listening on and which programs are behind them.</td>
+</tr>
+<tr>
+<td>Defacement</td>
+<td>Changing how a web page looks or what it says. An attack on integrity.</td>
+</tr>
+<tr>
+<td>Data forgery</td>
+<td>Changing the data a system shows, like the sales numbers. An attack on integrity.</td>
+</tr>
+<tr>
+<td>Decoy / honeypot</td>
+<td>A fake target built to look real, to distract or catch attackers. The first dashboard you defaced was the decoy.</td>
+</tr>
+<tr>
+<td>Loopback / localhost / 127.0.0.1</td>
+<td>An address that only the machine itself can reach. A service on 127.0.0.1 is invisible to a network scan from outside.</td>
+</tr>
+<tr>
+<td>Port forwarding</td>
+<td>Sending traffic from a port on your machine through SSH to a port on the target.</td>
+</tr>
+<tr>
+<td>SSH local port forward (<code>ssh -L</code>)</td>
+<td>An SSH option that lets you reach a service only the target can see, like the leadership dashboard on 127.0.0.1:8099.</td>
+</tr>
+<tr>
+<td>File-integrity monitor</td>
+<td>A tool that watches files and raises an alert when they change. It is how the "blue team" taunts caught you.</td>
+</tr>
+<tr>
+<td>Attribution</td>
+<td>Figuring out who did something. The dashboard logged changes by source IP address.</td>
+</tr>
+<tr>
+<td>Denial of service (DoS)</td>
+<td>Making a system unavailable, usually by overwhelming it. An attack on availability.</td>
+</tr>
+<tr>
+<td>Flood</td>
+<td>Sending huge amounts of traffic to overwhelm a target.</td>
+</tr>
+<tr>
+<td>hping3</td>
+<td>A basic tool that sends custom packets. We used it to flood the dashboard.</td>
+</tr>
+<tr>
+<td>CIA triad</td>
+<td>The three goals of security: confidentiality, integrity, and availability.</td>
+</tr>
+<tr>
+<td>Confidentiality</td>
+<td>Only the right people can see the data.</td>
+</tr>
+<tr>
+<td>Integrity</td>
+<td>Data and systems are not changed without permission.</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Systems are up and usable when needed.</td>
+</tr>
+</tbody>
+</table>
+<h3>Process: The Attack Chain</h3>
+<ol>
+<li><strong>Recon.</strong> Ping sweep AuraLab to find jrogers. Confirm port 22 is open.</li>
+<li><strong>Access.</strong> Crack jrogers' SSH password with Hydra. Log in with SSH.</li>
+<li><strong>Post-access recon.</strong> The dashboard's files were buried on purpose. Use <code>ss</code> to see what is listening and <code>find</code> to locate the HTML, CSS, and data files.</li>
+<li><strong>Compromise the decoy.</strong> Change the dashboard's data and its look. Changes showed up on the projected screen at the next auto-refresh.</li>
+<li><strong>Find the real target.</strong> Discover the leadership dashboard listening only on 127.0.0.1:8099, invisible to any network scan.</li>
+<li><strong>Reach it.</strong> Use an SSH local port forward, for example <code>ssh -L 8099:127.0.0.1:8099 jrogers@TARGET-IP</code>, then open <code>localhost:8099</code> in your own browser.</li>
+<li><strong>Denial of service.</strong> Flood the dashboard with hping3 to take it offline before the meeting.</li>
+<li><strong>Report.</strong> Write up what you did and give leadership your verdict.</li>
+</ol>
+<h3>CIA Triad in the Capstone</h3>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>CIA Category</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading jrogers' files</td>
+<td>Confidentiality</td>
+</tr>
+<tr>
+<td>Changing the dashboard's look (defacement)</td>
+<td>Integrity</td>
+</tr>
+<tr>
+<td>Changing the sales numbers (data forgery)</td>
+<td>Integrity</td>
+</tr>
+<tr>
+<td>Flooding the dashboard with hping3</td>
+<td>Availability</td>
+</tr>
+</tbody>
+</table>
+<h3>Key Concepts</h3>
+<ul>
+<li><strong>What a network scan can't see.</strong> Services bound to 127.0.0.1 only show up from inside the machine. Getting a shell opened up a whole new layer of recon.</li>
+<li><strong>Not everything is what it looks like.</strong> The first dashboard was a decoy. Real attackers and defenders both use deception.</li>
+<li><strong>Defenders were watching.</strong> The file-integrity monitor caught changes. Every action leaves a trace.</li>
+</ul>
+<h2 id="reporting">Part 9: Reporting</h2>
+<h3>Vocabulary</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finding</td>
+<td>One weakness you discovered, with proof.</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Screenshots, command logs, or terminal output that prove a finding is real.</td>
+</tr>
+<tr>
+<td>Command log</td>
+<td>Every command you ran, in order, with why you ran it.</td>
+</tr>
+<tr>
+<td>Severity</td>
+<td>How serious a finding is: High, Medium, or Low.</td>
+</tr>
+<tr>
+<td>Impact</td>
+<td>What an attacker could actually do with the weakness.</td>
+</tr>
+<tr>
+<td>Recommendation / remediation</td>
+<td>A specific fix for a finding.</td>
+</tr>
+<tr>
+<td>Verdict</td>
+<td>Your answer to the client's question. In this case: was jrogers compliant with security policy?</td>
+</tr>
+</tbody>
+</table>
+<h3>Process: Reporting a Finding</h3>
+<ol>
+<li><strong>What you found.</strong> Name the weakness.</li>
+<li><strong>How you found it.</strong> The exact steps and commands.</li>
+<li><strong>Evidence.</strong> Screenshots or terminal output that prove it.</li>
+<li><strong>Severity and impact.</strong> High, Medium, or Low, tied to confidentiality, integrity, or availability.</li>
+<li><strong>The fix.</strong> One specific, doable recommendation.</li>
+</ol>
+<h3>Process: Handling an Out-of-Scope Finding</h3>
+<ol>
+<li>Stop. Do not open, copy, or use it.</li>
+<li>Document what you saw, where, and when.</li>
+<li>Report it to the client right away.</li>
+<li>Let the client decide what happens next.</li>
+</ol>
+<h2 id="big-picture">Part 10: The Big Picture</h2>
+<h3>The Engagement Lifecycle</h3>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>What Happens</th>
+<th>Where You Practiced It</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Authorization</td>
+<td>Get written permission and a defined scope</td>
+<td>Every lab; leadership hiring your team</td>
+</tr>
+<tr>
+<td>Reconnaissance</td>
+<td>Find hosts, ports, and services</td>
+<td>Network Discovery; Natas source reading</td>
+</tr>
+<tr>
+<td>Access</td>
+<td>Get in</td>
+<td>Bandit SSH; Hydra against jrogers</td>
+</tr>
+<tr>
+<td>Post-access recon</td>
+<td>Explore from the inside</td>
+<td>Finding the hidden dashboard with <code>ss</code> and <code>find</code></td>
+</tr>
+<tr>
+<td>Exploitation</td>
+<td>Prove the weakness has impact</td>
+<td>Natas levels; defacement; denial of service</td>
+</tr>
+<tr>
+<td>Reporting</td>
+<td>Explain findings and fixes</td>
+<td>Natas team audit summary; Operation: Dashboard report</td>
+</tr>
+</tbody>
+</table>
+<h3>Big Ideas</h3>
+<ol>
+<li>Permission comes first.</li>
+<li>Recon comes before action.</li>
+<li>Small mistakes break systems.</li>
+<li>Never trust what the user controls.</li>
+<li>The report matters as much as getting in.</li>
+</ol>
+<h2 id="exit-ticket">Exit Ticket</h2>
+<p>Answer on your own, without the primer. Submit in Schoology.</p>
+<p><strong>1.</strong> Who has the power to authorize a security test?</p>
+<ul>
+<li>A. The person whose account is being tested</li>
+<li>B. The system owner</li>
+<li>C. Any IT employee</li>
+<li>D. The tester, if the target is weak</li>
+</ul>
+<p><strong>2.</strong> What is the difference between <code>echo "hi" &gt; notes.txt</code> and <code>echo "hi" &gt;&gt; notes.txt</code>?</p>
+<p><strong>3.</strong> Label each part of this command: <code>ssh bandit1@bandit.labs.overthewire.org -p 2220</code></p>
+<p><strong>4.</strong> Why does nothing appear on screen when you type a password in the terminal?</p>
+<p><strong>5.</strong> Match each Natas vulnerability to its fix.</p>
+<table>
+<thead>
+<tr>
+<th>Vulnerability</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Cookie controls login</td>
+<td>A. Only allow a fixed list of files</td>
+</tr>
+<tr>
+<td>2. Local File Inclusion</td>
+<td>B. Sanitize input</td>
+</tr>
+<tr>
+<td>3. Command injection</td>
+<td>C. Check login on the server</td>
+</tr>
+<tr>
+<td>4. Directory listing</td>
+<td>D. Turn off folder listings</td>
+</tr>
+</tbody>
+</table>
+<p><strong>6.</strong> True or False: Base64 is a form of encryption. Explain in one sentence.</p>
+<p><strong>7.</strong> Your IP is 192.168.1.57. Write the Nmap command to ping sweep your whole network.</p>
+<p><strong>8.</strong> A host shows TTL 128 with ports 135, 139, and 445 open. What kind of device is it most likely?</p>
+<p><strong>9.</strong> Why is a single ping sweep a snapshot and not proof?</p>
+<p><strong>10.</strong> In this command, what do <code>-l</code>, <code>-P</code>, and <code>-t 1</code> each do? <code>hydra -l jrogers -P ~/classroom_wordlist.txt ssh://TARGET-IP -t 1 -W 3 -V</code></p>
+<p><strong>11.</strong> Name two defenses that would stop a dictionary attack against SSH.</p>
+<p><strong>12.</strong> Why couldn't your network scan find the leadership dashboard on 127.0.0.1:8099?</p>
+<p><strong>13.</strong> Sort each action into confidentiality, integrity, or availability:</p>
+<ul>
+<li>Changing the dashboard's sales numbers</li>
+<li>Flooding the dashboard with hping3</li>
+<li>Reading jrogers' private files</li>
+</ul>
+<p><strong>14.</strong> During an engagement, you find a password for a machine that isn't in your scope. List the steps you take, in order.</p>
+<p><strong>15.</strong> Which big idea from this unit do you think matters most, and why? Two sentences.</p>
+  </main>
+</div>
+<footer>Cybersecurity Fundamentals &nbsp;&middot;&nbsp; Air-gapped Kali Linux Lab &nbsp;&middot;&nbsp; All activities authorized</footer>
+<script>
+  const toggle = document.getElementById('themeToggle');
+  let stored = 'dark';
+  try { stored = localStorage.getItem('indexTheme') || 'dark'; } catch (e) {}
+  document.documentElement.setAttribute('data-theme', stored);
+  toggle.innerHTML = stored === 'dark' ? '&#9728;' : '&#9789;';
+  toggle.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('indexTheme', next); } catch (e) {}
+    toggle.innerHTML = next === 'dark' ? '&#9728;' : '&#9789;';
+  });
+</script>
+</body>
+</html>

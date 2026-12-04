@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curriculum Close-Out &amp; Final Assessments</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#0d1b2a; --ink:#1c2e40; --steel:#2e4d6e; --slate:#4a6fa5; --sky:#7eb8d4;
+    --frost:#d0e8f2; --paper:#f4f7fa; --white:#ffffff; --accent:#e84855;
+    --mono:'IBM Plex Mono', monospace; --sans:'IBM Plex Sans', sans-serif;
+    --border:#c4d8ec; color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    --paper:#080e17; --white:#111d29; --ink:#c8dfe8; --frost:#1e3048; --steel:#7ab8d4;
+    --border:#1e3048; color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:var(--sans); background:var(--paper); color:var(--ink); min-height:100vh; line-height:1.6; transition:background .3s, color .3s; }
+  body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:linear-gradient(rgba(74,158,202,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(74,158,202,0.04) 1px, transparent 1px);
+    background-size:40px 40px; }
+  header { background:var(--navy); color:#d0e8f2; position:sticky; top:0; z-index:100; border-bottom:3px solid var(--accent); box-shadow:0 4px 20px rgba(0,0,0,.3); }
+  .header-inner { max-width:1100px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  .header-week { font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--sky); border:1px solid #2e4d6e; padding:4px 10px; border-radius:3px; white-space:nowrap; }
+  .header-title { font-size:18px; font-weight:700; flex:1; }
+  .header-link { font-family:var(--mono); font-size:12px; color:var(--sky); text-decoration:none; }
+  .header-link:hover { color:#fff; }
+  .theme-toggle { background:none; border:1px solid #2e4d6e; color:var(--sky); border-radius:3px; padding:4px 10px; cursor:pointer; font-size:14px; }
+  .layout { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:40px 32px 80px; display:grid; grid-template-columns:220px 1fr; gap:40px; }
+  nav.toc { position:sticky; top:90px; align-self:start; font-family:var(--mono); font-size:12px; }
+  nav.toc .toc-label { color:var(--accent); letter-spacing:.15em; text-transform:uppercase; font-weight:600; margin-bottom:10px; }
+  nav.toc a { display:block; color:var(--ink); opacity:.75; text-decoration:none; padding:5px 0 5px 10px; border-left:2px solid var(--border); }
+  nav.toc a:hover { opacity:1; border-left-color:var(--accent); }
+  main { min-width:0; }
+  .hero { margin-bottom:32px; }
+  .hero-eyebrow { font-family:var(--mono); font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+  .hero h1 { font-size:34px; line-height:1.2; margin-bottom:10px; }
+  .hero p { font-size:16px; opacity:.85; max-width:680px; }
+  main h2 { font-size:22px; margin:44px 0 14px; padding-bottom:8px; border-bottom:1px solid var(--border); scroll-margin-top:90px; }
+  main h3 { font-family:var(--mono); font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--steel); margin:26px 0 10px; }
+  main p { margin:0 0 14px; }
+  main ul, main ol { margin:0 0 16px 22px; }
+  main li { margin-bottom:6px; }
+  main a { color:var(--accent); }
+  code { font-family:var(--mono); font-size:.88em; background:var(--frost); padding:1px 6px; border-radius:3px; }
+  table { width:100%; border-collapse:collapse; margin:0 0 20px; background:var(--white); border:1px solid var(--border); font-size:14px; }
+  th { text-align:left; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; background:var(--navy); color:#d0e8f2; padding:10px 12px; }
+  td { padding:9px 12px; border-top:1px solid var(--border); vertical-align:top; }
+  footer { position:relative; z-index:1; text-align:center; font-family:var(--mono); font-size:11px; opacity:.6; padding:24px; border-top:1px solid var(--border); }
+  @media (max-width:860px) { .layout { grid-template-columns:1fr; } nav.toc { position:static; } }
+  @media print { header, nav.toc, footer { display:none; } .layout { display:block; padding:0; } body::before { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <span class="header-week">Course Wrap-Up</span>
+    <span class="header-title">Curriculum Close-Out &amp; Final Assessments</span>
+    <a class="header-link" href="index.html">&larr; Course Home</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">&#9728;</button>
+  </div>
+</header>
+<div class="layout">
+  <nav class="toc"><div class="toc-label">On This Page</div>
+    <a href="#what-you-did">What You Did</a>
+    <a href="#big-ideas">Big Ideas to Carry Forward</a>
+    <a href="#assessments">Final Assessments</a>
+    <a href="#presentation">SOC Team Presentation</a>
+    <a href="#schedule">The Two-Week Schedule</a>
+    <a href="#next">What Comes Next: Prompt Engineering</a>
+  </nav>
+  <main>
+    <div class="hero">
+      <div class="hero-eyebrow">Course Wrap-Up</div>
+      <h1>Curriculum Close-Out &amp; Final Assessments</h1>
+      <p>Everything you did this unit, the three final assessments, the two-week schedule, and what comes next.</p>
+    </div>
+<h2 id="what-you-did">What You Did</h2>
+<p>Over this unit, you went from typing your first terminal command to breaking into a live machine and finding a dashboard that was built to stay hidden.</p>
+<ul>
+<li><strong>Command line:</strong> You learned to move through a Linux system and manage files without a mouse.</li>
+<li><strong>SSH and Bandit:</strong> You logged into remote machines and learned how secure connections work.</li>
+<li><strong>Natas:</strong> You broke into practice websites by reading source code, changing headers and cookies, and exploiting file inclusion and command injection.</li>
+<li><strong>Network discovery:</strong> You scanned AuraLab, told devices apart by their fingerprints, and backed up your host count with evidence.</li>
+<li><strong>Hydra:</strong> You ran a dictionary attack against jrogers, then did it again every time he changed his password.</li>
+<li><strong>Operation: Dashboard:</strong> Downtown Donuts leadership hired your team to find out whether jrogers follows security policy. You cracked his account, found the dashboard on your own, defaced the decoy, and tracked down the real leadership dashboard that a network scan could not see.</li>
+</ul>
+<h2 id="big-ideas">Big Ideas to Carry Forward</h2>
+<ol>
+<li><strong>Permission comes first.</strong> Every technique you learned is a crime without written authorization from the system owner.</li>
+<li><strong>Recon comes before action.</strong> You can't test what you haven't found. Every engagement starts with looking.</li>
+<li><strong>Small mistakes break systems.</strong> A leftover comment, a weak password, or a file anyone can edit. Most of what you broke came down to a careless choice.</li>
+<li><strong>Never trust what the user controls.</strong> Cookies, headers, and form input can all be changed. Systems that trusted them failed.</li>
+<li><strong>The report matters as much as getting in.</strong> If you can't explain what you found and how to fix it, nothing gets fixed.</li>
+</ol>
+<h2 id="assessments">Final Assessments</h2>
+<p>You will finish the unit with three assessments.</p>
+<table>
+<thead>
+<tr>
+<th>Assessment</th>
+<th>What It Is</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Written Test</td>
+<td>50 questions covering everything from the command line to the capstone</td>
+<td>Day 9</td>
+</tr>
+<tr>
+<td>Essay</td>
+<td>Individual essay: what you do when you find something outside your scope</td>
+<td>Due Day 9</td>
+</tr>
+<tr>
+<td>Team Presentation</td>
+<td>Your SOC team's plan for a new Downtown Donuts scenario: team roles, tools, process, and report</td>
+<td>Day 10</td>
+</tr>
+</tbody>
+</table>
+<p>Study with the <a href="review_primer.html">Review Primer</a>. Everything in it can show up on the test, in your essay, or in your presentation.</p>
+<h2 id="presentation">SOC Team Presentation</h2>
+<p><strong>Format:</strong> Assigned teams of 3 to 4 | Every member presents | 8 to 10 minutes | Slide deck required | 2 to 3 minutes of Q&amp;A</p>
+<p>Your team is a Security Operations Center (SOC) hired by Downtown Donuts. Each team receives a different scenario card naming the client, the scope, what is already known, and the questions leadership wants answered. Present how your SOC team would approach the engagement and deliver results to the client: who does what, which tools you would use, the process you would follow, and the report you would hand over.</p>
+<p><strong>Required slides:</strong></p>
+<ol>
+<li><strong>Engagement Overview:</strong> the scenario in your own words, client, scope (in and out), authorization statement</li>
+<li><strong>Team Architecture:</strong> each SOC role on your team, what that person is responsible for, and who they hand work to</li>
+<li><strong>Tools:</strong> each tool you would use, what it does, and why it fits this scenario</li>
+<li><strong>Process:</strong> the step-by-step plan from authorization through reporting, with the commands or techniques used at each step</li>
+<li><strong>Report:</strong> the structure of the report you would deliver, plus one fully written sample finding (what, how found, evidence you would collect, High/Medium/Low, CIA category, fix)</li>
+<li><strong>Recommendations:</strong> your fixes for leadership, in priority order</li>
+</ol>
+<h2 id="schedule">The Two-Week Schedule</h2>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Date</th>
+<th>Focus</th>
+<th>Due</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Wed 12/2</td>
+<td>Close-out kickoff; SOC teams and scenario cards</td>
+<td>Essay prompt handed out</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Thu 12/3</td>
+<td>Review: command line and SSH (Section A)</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Fri 12/4</td>
+<td>Review: web exploitation, Natas (Section B)</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Mon 12/7</td>
+<td>Review: network discovery and Hydra (Sections C and D)</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Tue 12/8</td>
+<td>Review: capstone, scope, and ethics (Sections E and F)</td>
+<td>Essay outline</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Wed 12/9</td>
+<td>Essay workshop</td>
+<td>Essay draft</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Thu 12/10</td>
+<td>Presentation build 1: roles, tools, process</td>
+<td>Slide assignments</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Fri 12/11</td>
+<td>Presentation build 2 and peer review</td>
+<td>First run-through</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Mon 12/14</td>
+<td>Written test</td>
+<td>Test; final essay</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Tue 12/15</td>
+<td>SOC team presentations</td>
+<td>Presentation</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Every day:</strong></p>
+<ul>
+<li>Teams work with Driver and Navigator roles, swapping every 10 minutes during hands-on work.</li>
+<li>The Feynman rule applies: an answer counts only if a teammate can explain why it is right without reading off a screen.</li>
+<li>Each day ends with a 3-question exit ticket in Schoology.</li>
+<li>All hands-on work stays on AuraLab or the OverTheWire ranges.</li>
+</ul>
+<h2 id="next">What Comes Next: Prompt Engineering</h2>
+<p>Next, we move from attacking systems to giving instructions to AI systems. Prompt engineering is the skill of writing instructions that get an AI model to give you a useful, accurate result.</p>
+<p><strong>Why it follows ethical hacking.</strong> Both are about how a system responds to the input you give it. In Natas, a website did something it shouldn't have because it trusted your input. AI models can be tricked the same way. That is called prompt injection, and it is one of the newest problems in cybersecurity. What you learned about untrusted input carries straight over.</p>
+<p><strong>How you will work.</strong> You will use Prompt Lab, a tool running on our classroom AI device on the AuraLab network. It works offline, so nothing you type leaves this room. For each challenge:</p>
+<ol>
+<li>You try the task first on your own.</li>
+<li>You get guidance, then try again.</li>
+<li>Your prompt is scored, and you can see how much it improved from your first try.</li>
+</ol>
+<p><strong>How prompts are scored.</strong> Each prompt is rated from 1 to 3 on three things:</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>The Question It Asks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clarity</td>
+<td>Is it obvious what you are asking for?</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>Did you give the AI the background it needs?</td>
+</tr>
+<tr>
+<td>Constraints</td>
+<td>Did you set limits on format, length, tone, or scope?</td>
+</tr>
+</tbody>
+</table>
+<p>Challenges get harder as you go, and new units unlock as you finish earlier ones.</p>
+<h3>Skills That Transfer</h3>
+<table>
+<thead>
+<tr>
+<th>From Ethical Hacking</th>
+<th>To Prompt Engineering</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reading output carefully before your next move</td>
+<td>Reading AI responses closely before you revise</td>
+</tr>
+<tr>
+<td>Changing one thing at a time to see what happens</td>
+<td>Changing one part of a prompt to see how the result changes</td>
+</tr>
+<tr>
+<td>Rules of engagement and scope</td>
+<td>Setting clear constraints for the AI</td>
+</tr>
+<tr>
+<td>Documenting every command and why</td>
+<td>Keeping track of each prompt version and what improved</td>
+</tr>
+<tr>
+<td>Thinking about how a system can be misused</td>
+<td>Spotting how AI can be manipulated or give wrong answers</td>
+</tr>
+</tbody>
+</table>
+<h3>Before We Start</h3>
+<p>Think about the last time you asked an AI tool for something and got a bad answer. What was missing from what you asked? Hold on to that example. It will be your first challenge.</p>
+  </main>
+</div>
+<footer>Cybersecurity Fundamentals &nbsp;&middot;&nbsp; Air-gapped Kali Linux Lab &nbsp;&middot;&nbsp; All activities authorized</footer>
+<script>
+  const toggle = document.getElementById('themeToggle');
+  let stored = 'dark';
+  try { stored = localStorage.getItem('indexTheme') || 'dark'; } catch (e) {}
+  document.documentElement.setAttribute('data-theme', stored);
+  toggle.innerHTML = stored === 'dark' ? '&#9728;' : '&#9789;';
+  toggle.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('indexTheme', next); } catch (e) {}
+    toggle.innerHTML = next === 'dark' ? '&#9728;' : '&#9789;';
+  });
+</script>
+</body>
+</html>
